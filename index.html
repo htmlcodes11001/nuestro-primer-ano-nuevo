@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1026">
+<title>Para mi niña hermosa 💫</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#0b1026; --noche2:#1a1035; --oro:#f5c66a; --rosa:#ff7ea8;
+  --texto:#f4eef9; --suave:#cfc6e4; --tarjeta:rgba(255,255,255,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"Manrope",system-ui,-apple-system,sans-serif;
+  color:var(--texto);
+  background:radial-gradient(120% 90% at 50% 0%, var(--noche2) 0%, var(--noche) 60%, #070a1a 100%);
+  min-height:100svh; overflow-x:hidden;
+}
+#cielo{position:fixed;inset:0;z-index:0;pointer-events:none}
+.corazones{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.corazones span{position:absolute;bottom:-8vh;font-size:1.2rem;opacity:0;animation:subir 14s linear infinite}
+@keyframes subir{0%{transform:translateY(0) scale(.8);opacity:0}12%{opacity:.5}85%{opacity:.35}100%{transform:translateY(-115vh) scale(1.15);opacity:0}}
+main{position:relative;z-index:2;max-width:660px;margin:0 auto;padding:48px 24px 96px;min-height:100svh;display:flex;align-items:center;justify-content:center}
+.pantalla{display:none;flex-direction:column;align-items:center;text-align:center;gap:22px;width:100%}
+.pantalla.activa{display:flex;animation:aparecer .9s ease both}
+@keyframes aparecer{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.kicker{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--oro);font-weight:600}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(2.3rem,7vw,3.6rem);line-height:1.15}
+h1 em{color:var(--rosa);font-style:italic}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(1.7rem,5vw,2.4rem);color:var(--oro)}
+.carta{background:var(--tarjeta);border:1px solid rgba(245,198,106,.18);border-radius:22px;padding:28px 26px;font-size:1.06rem;line-height:1.85;color:#e9e2f4;backdrop-filter:blur(4px)}
+.carta p+p{margin-top:14px}
+.carta strong{color:var(--oro);font-weight:700}
+.firma{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.25rem;color:var(--rosa)}
+.btn{appearance:none;border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:1.02rem;color:#2a1530;background:linear-gradient(135deg,var(--oro),var(--rosa));padding:15px 34px;border-radius:999px;box-shadow:0 8px 28px rgba(255,126,168,.35);transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(255,126,168,.5)}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.btn.no{background:transparent;color:var(--suave);border:1px solid rgba(255,255,255,.28);box-shadow:none}
+.btn.no:hover{border-color:var(--suave)}
+.respuestas{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.respuestas .btn{min-width:150px;font-size:1.15rem;padding:17px 34px}
+textarea{width:100%;max-width:460px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:16px;color:var(--texto);font-family:inherit;font-size:1rem;line-height:1.6;padding:14px 16px;resize:vertical;min-height:86px}
+textarea::placeholder{color:#9d92bb}
+textarea:focus{outline:2px solid rgba(245,198,106,.5);border-color:transparent}
+.estado{min-height:1.4em;font-size:.95rem;color:var(--suave)}
+.enlace{background:none;border:none;color:var(--oro);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
+.puntos{position:fixed;bottom:26px;left:0;right:0;z-index:3;display:flex;gap:9px;justify-content:center}
+.puntos i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22);transition:all .3s}
+.puntos i.on{background:var(--oro);transform:scale(1.25)}
+.gran-corazon{font-size:4.2rem;animation:latir 1.6s ease-in-out infinite}
+@keyframes latir{0%,100%{transform:scale(1)}12%{transform:scale(1.14)}24%{transform:scale(1)}36%{transform:scale(1.1)}}
+#confeti{position:fixed;inset:0;z-index:9;pointer-events:none}
+.nota{font-size:.85rem;color:#9d92bb}
+@media (prefers-reduced-motion: reduce){
+  .corazones span,.gran-corazon{animation:none}
+  .pantalla.activa{animation:none}
+}
+</style>
+</head>
+<body>
+<canvas id="cielo" aria-hidden="true"></canvas>
+<div class="corazones" aria-hidden="true">
+  <span style="left:8%;animation-delay:0s">💛</span>
+  <span style="left:24%;animation-delay:4s">✨</span>
+  <span style="left:46%;animation-delay:8s">💖</span>
+  <span style="left:64%;animation-delay:2s">✨</span>
+  <span style="left:82%;animation-delay:6s">🤍</span>
+  <span style="left:93%;animation-delay:10s">💫</span>
+</div>
+
+<main>
+  <section class="pantalla activa" data-paso="0">
+    <p class="kicker">Nuestro primer Año Nuevo juntos</p>
+    <h1>Para <em>mi niña hermosa</em></h1>
+    <p class="carta">Hay algo que quiero decirte antes de que termine el año. No necesita una ocasión especial… pero esta noche es perfecta para ello.</p>
+    <button class="btn" data-siguiente>Abrir mi corazón ✨</button>
+    <p class="nota">Solo tú y yo. Sin prisa.</p>
+  </section>
+
+  <section class="pantalla" data-paso="1">
+    <p class="kicker">I · Gracias por estar</p>
+    <h2>Aun así, te amo</h2>
+    <div class="carta">
+      <p>Este año no fue perfecto. Tuvimos <strong>diferencias</strong>, tuvimos <strong>conflictos</strong> y días en los que no nos entendimos. Pero aquí estoy, al final del año, con una sola certeza: <strong>te amo</strong>.</p>
+      <p>Gracias por quedarte a mi lado incluso cuando no fue fácil. Amarte con nuestras diferencias es más verdadero que cualquier cuento perfecto: no te amo a pesar de lo que somos, te amo <strong>con todo lo que somos</strong>. Y te volvería a elegir, mil veces más.</p>
+    </div>
+    <button class="btn" data-siguiente>Sigue… 💛</button>
+  </section>
+
+  <section class="pantalla" data-paso="2">
+    <p class="kicker">II · Lo que más me encanta</p>
+    <h2>Contigo, hasta lo simple es extraordinario</h2>
+    <div class="carta">
+      <p>¿Sabes qué es lo que más me encanta? <strong>Salir contigo.</strong> No importa el plan ni el lugar: aunque sea caminar de la mano y terminar comiendo <strong>un sándwich</strong> en cualquier esquina.</p>
+      <p>Porque contigo, un sándwich compartido sabe a gloria, y cualquier calle se vuelve el mejor lugar del mundo. No necesito planes grandes: te necesito a ti en los pequeños.</p>
+    </div>
+    <button class="btn" data-siguiente>Un deseo más… 🌙</button>
+  </section>
+
+  <section class="pantalla" data-paso="3">
+    <p class="kicker">III · Mi deseo de medianoche</p>
+    <h2>Un solo deseo para este Año Nuevo</h2>
+    <div class="carta">
+      <p>Cuando den las doce, no voy a pedir doce deseos. Solo uno: <strong>otro año a tu lado</strong>. Más salidas, más risas, más reconciliaciones, más sándwiches compartidos. Más nosotros.</p>
+      <p>Que este sea apenas el <strong>primero de muchos</strong> Años Nuevos juntos, mi niña hermosa.</p>
+      <p class="firma">— Con todo mi amor</p>
+    </div>
+    <button class="btn" data-siguiente>Tengo una pregunta… 💌</button>
+  </section>
+
+  <section class="pantalla" data-paso="4">
+    <p class="kicker">Y ahora, la única pregunta que importa…</p>
+    <h1>¿Me amas?</h1>
+    <textarea id="motivo" rows="3" maxlength="500" placeholder="Si quieres, cuéntame por qué… (opcional)"></textarea>
+    <div class="respuestas">
+      <button class="btn" id="btnSi">Sí 💖</button>
+      <button class="btn no" id="btnNo">No</button>
+    </div>
+    <p class="estado" id="estado" role="status"></p>
+  </section>
+
+  <section class="pantalla" id="resSi">
+    <div class="gran-corazon">💖</div>
+    <h1>¡Feliz Año Nuevo, <em>mi niña hermosa</em>!</h1>
+    <div class="carta">
+      <p>Lo esperaba con todo el corazón, y aun así se siente como la primera vez. Tu respuesta ya viajó hasta mí. ✨</p>
+      <p>Gracias por elegirme. Este año que empieza es nuestro: te amo con nuestras diferencias, con nuestras reconciliaciones y con todos los sándwiches que nos faltan por compartir.</p>
+      <p class="firma">— Tuyo, siempre</p>
+    </div>
+  </section>
+
+  <section class="pantalla" id="resNo">
+    <div class="gran-corazon">❤️‍🩹</div>
+    <h1>Gracias por tu sinceridad</h1>
+    <div class="carta">
+      <p>Tu respuesta ya llegó a mí, y la recibo con respeto. Mi amor por ti no cambia con esta respuesta: <strong>te amo igual</strong>.</p>
+      <p>Cuando quieras, hablemos. Quiero escucharte, entenderte y cuidarte, siempre.</p>
+      <p class="firma">— Con todo mi amor, de igual forma</p>
+    </div>
+  </section>
+</main>
+
+<div class="puntos" id="puntos" aria-hidden="true"></div>
+<canvas id="confeti" aria-hidden="true"></canvas>
+
+<script src="mailbox.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var cielo = document.getElementById("cielo"), cctx = cielo.getContext("2d"), estrellas = [];
+  function medir(){ cielo.width = innerWidth; cielo.height = innerHeight; }
+  medir(); addEventListener("resize", medir);
+  for (var i = 0; i < 130; i++) estrellas.push({x:Math.random(), y:Math.random(), r:Math.random()*1.4+.3, f:Math.random()*2*Math.PI, v:.4+Math.random()*1.2});
+  function pintar(t){
+    cctx.clearRect(0,0,cielo.width,cielo.height);
+    for (var i=0;i<estrellas.length;i++){
+      var e=estrellas[i], a=reduce?.7:(.35+.65*Math.abs(Math.sin(e.f+t/1000*e.v)));
+      cctx.globalAlpha=a; cctx.fillStyle="#fdf6e3";
+      cctx.beginPath(); cctx.arc(e.x*cielo.width, e.y*cielo.height, e.r, 0, 7); cctx.fill();
+    }
+    cctx.globalAlpha=1;
+    if(!reduce) requestAnimationFrame(pintar);
+  }
+  requestAnimationFrame(pintar);
+
+  var pantallas = Array.prototype.slice.call(document.querySelectorAll(".pantalla[data-paso]"));
+  var puntos = document.getElementById("puntos"), paso = 0;
+  pantallas.forEach(function(){ puntos.appendChild(document.createElement("i")); });
+  function ir(n){
+    paso = n;
+    pantallas.forEach(function(p,i){ p.classList.toggle("activa", i===n); });
+    Array.prototype.forEach.call(puntos.children, function(d,i){ d.classList.toggle("on", i===n); });
+    window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
+  }
+  ir(0);
+  document.querySelectorAll("[data-siguiente]").forEach(function(b){ b.addEventListener("click", function(){ ir(paso+1); }); });
+
+  var btnSi=document.getElementById("btnSi"), btnNo=document.getElementById("btnNo"),
+      motivo=document.getElementById("motivo"), estado=document.getElementById("estado"), enviando=false;
+
+  function api(){
+    if(!window.MAILBOX_ID) throw new Error("buzón aún no está listo");
+    return "https://jsonblob.com/api/jsonBlob/" + window.MAILBOX_ID;
+  }
+  function enviar(resp){
+    var url = api();
+    return fetch(url, {headers:{Accept:"application/json"}})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .catch(function(){ return null; })
+      .then(function(datos){
+        if(!datos || !Array.isArray(datos.answers)) datos = {app:"nuestro-primer-ano-nuevo", answers:[]};
+        datos.answers.push({answer:resp.answer, reason:resp.reason, at:new Date().toISOString()});
+        return fetch(url, {method:"PUT", headers:{"Content-Type":"application/json", Accept:"application/json"}, body:JSON.stringify(datos)});
+      })
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); });
+  }
+  function mostrarResultado(v){
+    pantallas.forEach(function(p){ p.classList.remove("activa"); });
+    puntos.style.display="none";
+    document.getElementById(v==="si" ? "resSi" : "resNo").classList.add("activa");
+    window.scrollTo({top:0});
+    if(v==="si") festejar();
+  }
+  function responder(v){
+    if(enviando) return;
+    enviando = true;
+    btnSi.disabled = btnNo.disabled = true;
+    estado.textContent = "Enviando tu respuesta… 💌";
+    enviar({answer:v, reason:motivo.value.trim()})
+      .then(function(){ mostrarResultado(v); })
+      .catch(function(){
+        estado.innerHTML = 'No se pudo enviar 😔 Revisa tu conexión y <button class="enlace" id="reintento">reintenta</button>.';
+        document.getElementById("reintento").addEventListener("click", function(){ responder(v); });
+        btnSi.disabled = btnNo.disabled = false;
+      })
+      .finally(function(){ enviando = false; });
+  }
+  btnSi.addEventListener("click", function(){ responder("si"); });
+  btnNo.addEventListener("click", function(){ responder("no"); });
+
+  var conf = document.getElementById("confeti"), xctx = conf.getContext("2d");
+  function festejar(){
+    if(reduce) return;
+    conf.width = innerWidth; conf.height = innerHeight;
+    var piezas = [], simbolos = ["💖","✨","🤍","💛","💫"];
+    for(var i=0;i<130;i++) piezas.push({
+      x:Math.random()*conf.width, y:-30-Math.random()*conf.height*.5,
+      vx:(Math.random()-.5)*1.6, vy:1.6+Math.random()*2.6,
+      s:14+Math.random()*18, g:Math.random()*Math.PI*2, vg:(Math.random()-.5)*.08,
+      t:simbolos[i%simbolos.length]
+    });
+    var inicio = performance.now();
+    (function caer(t){
+      xctx.clearRect(0,0,conf.width,conf.height);
+      piezas.forEach(function(p){
+        p.x+=p.vx; p.y+=p.vy; p.g+=p.vg;
+        xctx.save(); xctx.translate(p.x,p.y); xctx.rotate(p.g);
+        xctx.font=p.s+"px serif"; xctx.textAlign="center"; xctx.fillText(p.t,0,0); xctx.restore();
+      });
+      if(t-inicio<6500) requestAnimationFrame(caer);
+      else xctx.clearRect(0,0,conf.width,conf.height);
+    })(inicio);
+  }
+})();
+</script>
+</body>
+</html>
