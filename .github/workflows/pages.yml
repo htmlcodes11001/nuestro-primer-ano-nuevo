@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -22,33 +22,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-
-      - name: Create anonymous mailbox (first run only)
-        run: |
-          set -euo pipefail
-          if [ -f mailbox.js ]; then
-            echo "mailbox.js already exists; skipping creation."
-            exit 0
-          fi
-          HEADERS=$(curl -sS -D - -o /dev/null --max-time 60 -X POST https://jsonblob.com/api/jsonBlob \
-            -H 'Content-Type: application/json' -H 'Accept: application/json' \
-            -d '{"app":"nuestro-primer-ano-nuevo","answers":[]}')
-          ID=$(printf '%s' "$HEADERS" | tr -d '\r' | awk 'tolower($1)=="location:"{n=split($2,a,"/"); print a[n]}')
-          if [ -z "$ID" ]; then
-            echo "Failed to obtain mailbox id"
-            printf '%s' "$HEADERS"
-            exit 1
-          fi
-          curl -sS -f --max-time 60 -X PUT "https://jsonblob.com/api/jsonBlob/$ID" \
-            -H 'Content-Type: application/json' \
-            -d '{"app":"nuestro-primer-ano-nuevo","answers":[]}' -o /dev/null
-          curl -sS -f --max-time 60 "https://jsonblob.com/api/jsonBlob/$ID" -o /dev/null
-          printf 'window.MAILBOX_ID = "%s";\n' "$ID" > mailbox.js
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add mailbox.js
-          git commit -m "Initialize anonymous mailbox [skip ci]"
-          git push
 
       - uses: actions/configure-pages@v5
         with:

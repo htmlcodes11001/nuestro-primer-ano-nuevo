@@ -11,14 +11,14 @@ Dos apps de una sola página, sin login, para nuestro primer Año Nuevo juntos.
 
 ## Cómo funciona la respuesta
 
-- Las respuestas se guardan en un buzón anónimo y gratuito en [jsonblob.com](https://jsonblob.com) (sin cuentas ni login).
-- El identificador del buzón vive en `mailbox.js`. La privacidad se basa en que ese identificador es difícil de adivinar; cualquiera que lo conozca podría leer o escribir las respuestas. No guardar ahí información sensible.
-- La app de ella envía la respuesta al tocar **Sí** o **No**; la app mía consulta el buzón cada 8 segundos.
-- jsonblob elimina buzones tras 30 días sin actividad; el uso normal de las apps lo mantiene activo.
+- Las respuestas se guardan en un objeto anónimo y gratuito de [restful-api.dev](https://restful-api.dev) (API pública de prototipado, sin cuentas ni login, con CORS habilitado).
+- La URL del objeto vive en `mailbox.js`. La privacidad se basa en que ese identificador es difícil de adivinar; cualquiera que lo conozca podría leer o escribir las respuestas. No guardar ahí información sensible.
+- La app de ella envía la respuesta al tocar **Sí** o **No** (lee el objeto, añade la respuesta y lo actualiza). La app mía lo consulta cada 8 segundos.
+- Es un servicio gratuito de demostración, sin garantía de conservación de datos. Por eso la app mía guarda además cada respuesta recibida en el `localStorage` del navegador: una vez recibida, no se pierde aunque el servicio borre el objeto.
 
 ## Despliegue
 
-El workflow `.github/workflows/pages.yml` crea el buzón la primera vez (si `mailbox.js` no existe), verifica que se pueda leer y escribir, lo guarda en el repo y publica todo en GitHub Pages.
+El workflow `.github/workflows/pages.yml` publica el sitio en GitHub Pages en cada push a `main`.
 
 URLs:
 
