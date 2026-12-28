@@ -186,18 +186,18 @@ textarea:focus{outline:2px solid rgba(245,198,106,.5);border-color:transparent}
       motivo=document.getElementById("motivo"), estado=document.getElementById("estado"), enviando=false;
 
   function api(){
-    if(!window.MAILBOX_ID) throw new Error("buzón aún no está listo");
-    return "https://jsonblob.com/api/jsonBlob/" + window.MAILBOX_ID;
+    if(!window.MAILBOX_URL) throw new Error("buzón aún no está listo");
+    return window.MAILBOX_URL;
   }
   function enviar(resp){
     var url = api();
     return fetch(url, {headers:{Accept:"application/json"}})
       .then(function(r){ return r.ok ? r.json() : null; })
       .catch(function(){ return null; })
-      .then(function(datos){
-        if(!datos || !Array.isArray(datos.answers)) datos = {app:"nuestro-primer-ano-nuevo", answers:[]};
+      .then(function(obj){
+        var datos = (obj && obj.data && Array.isArray(obj.data.answers)) ? obj.data : {app:"nuestro-primer-ano-nuevo", answers:[]};
         datos.answers.push({answer:resp.answer, reason:resp.reason, at:new Date().toISOString()});
-        return fetch(url, {method:"PUT", headers:{"Content-Type":"application/json", Accept:"application/json"}, body:JSON.stringify(datos)});
+        return fetch(url, {method:"PUT", headers:{"Content-Type":"application/json", Accept:"application/json"}, body:JSON.stringify({name:window.MAILBOX_NAME, data:datos})});
       })
       .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); });
   }
